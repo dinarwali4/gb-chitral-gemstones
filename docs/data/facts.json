@@ -1,0 +1,244 @@
+{
+ "_note": "Every figure here was checked against the project's own result files on 28 Nov 2026; 'source' names the file and the key quoted. Counts marked 'count' were made from the named file.",
+ "headline": [
+  {
+   "value": "6",
+   "label": "geological belts screened, Gilgit-Baltistan and Chitral"
+  },
+  {
+   "value": "86",
+   "label": "documented deposits as reference (24 at exact mine locations)"
+  },
+  {
+   "value": "0.842",
+   "label": "AUC on controls matched for elevation and road access (Sentinel-2 alone: 0.772)"
+  },
+  {
+   "value": "15",
+   "label": "model-ranked greenfield prospects, none yet visited"
+  },
+  {
+   "value": "0",
+   "label": "field or assay results so far"
+  }
+ ],
+ "inline": {
+  "n_deposits": "86",
+  "field_status": "the field sample log has no entries yet (no collection dates, spectra, pXRF results or ground-truth labels)",
+  "flat_note": "Five of the fifteen (GF-01, GF-02, GF-03, GF-11, GF-15) sit on slopes under 12°, most likely valley fill rather than bedrock; tick the box to hide them. All fifteen are rated 'Sparse-Data Uncertain' by the model, with wide 95% intervals.",
+  "compliance_line": "Of the 32: 4 GO, 24 CAUTION, 4 RESTRICTED (inside a protected area); 12 carry high avalanche or rockfall risk. Only target zone 05-T1 (Sapat) is GO."
+ },
+ "auc_bars": [
+  {
+   "label": "Sentinel-2 SWIR alone, regional",
+   "auc": 0.703,
+   "baseline": true
+  },
+  {
+   "label": "v4 global model, regional",
+   "auc": 0.8432
+  },
+  {
+   "label": "v4 within-belt model, regional",
+   "auc": 0.8798
+  },
+  {
+   "label": "v5 model, regional",
+   "auc": 0.8178
+  },
+  {
+   "label": "Sentinel-2 alone, matched controls",
+   "auc": 0.7721,
+   "baseline": true
+  },
+  {
+   "label": "v4 global model, matched controls",
+   "auc": 0.8417
+  },
+  {
+   "label": "v5 model, matched controls",
+   "auc": 0.8246
+  },
+  {
+   "label": "Sentinel-2 alone, bare rock only",
+   "auc": 0.6287,
+   "baseline": true
+  },
+  {
+   "label": "v4 global model, bare rock only",
+   "auc": 0.7137
+  },
+  {
+   "label": "v4 global, bare rock refit",
+   "auc": 0.6635
+  },
+  {
+   "label": "v4 global, 25 km spatial blocks",
+   "auc": 0.7902
+  },
+  {
+   "label": "v1 unsupervised EMIT model",
+   "auc": 0.452
+  }
+ ],
+ "tests": [
+  {
+   "test": "Controls matched on elevation and road access",
+   "outcome": "pass",
+   "detail": "On 86 deposits and 172 matched bare-rock controls, the v4 global model scores AUC 0.842 against 0.772 for Sentinel-2 alone (p = 0.007). Elevation and road distance are balanced (median gaps −31.4 m and −0.01 km; Mann-Whitney p 0.851 and 0.844).",
+   "source": "data/v4_adversarial_redteam_report.json test2 v4-Global-PU \"pooled_auc\": 0.8417, \"p_beats_s2\": 0.007; data/v4_matching_balance_audit.json \"diff_median\": -31.4"
+  },
+  {
+   "test": "Exact mine locations only",
+   "outcome": "pass",
+   "detail": "Restricted to the 24 deposits with exact mine coordinates, the model scores AUC 0.809 (p = 0.001 against Sentinel-2). A small sample.",
+   "source": "data/v4_adversarial_redteam_report.json precision_audit_matched exact_mine_only \"auc\": 0.8091, \"n_positives\": 24"
+  },
+  {
+   "test": "Calibration of the uncertainty bands",
+   "outcome": "pass",
+   "detail": "Split-conformal 95% intervals covered 94.96% of matched cases (94.7% regionally).",
+   "source": "data/v4_adversarial_redteam_report.json \"conformal_cov_95\": 0.9496 (matched), 0.947 (regional)"
+  },
+  {
+   "test": "Vegetation confound (red-team catch)",
+   "outcome": "fail",
+   "detail": "All matched controls were bare rock, but only 48.8% of deposits are, so vegetation alone separates the two groups (NDVI AUC 0.732). The matched score above is partly inflated by this; only the bare-rock test below removes it.",
+   "source": "data/v4_adversarial_redteam_report.json \"redteam_catch_s2_ndvi_auc\": 0.7323, \"redteam_catch_pos_bare_rock_pct\": 48.8"
+  },
+  {
+   "test": "Bare rock only (126 sites, 42 deposits)",
+   "outcome": "partial",
+   "detail": "AUC 0.714 against 0.629 for Sentinel-2 (p = 0.040), but the 95% interval of the gain crosses zero (−0.009 to 0.177), and refitting on bare rock alone gives 0.664 (p = 0.27, not significant).",
+   "source": "data/v4_adversarial_redteam_report.json bare_rock_symmetry_subaudit_n126 \"auc\": 0.7137, \"delta_ci95_low\": -0.0088; strict_refit_on_bare_rock \"auc\": 0.6635"
+  },
+  {
+   "test": "25 km spatial blocks",
+   "outcome": "partial",
+   "detail": "The red-team audit finds the v4 global model does not significantly beat Sentinel-2 under 25 km blocking (AUC 0.790, p = 0.248, CONDITIONAL). The v5 audit file reports 0.823 against 0.772 (p = 0.046) for the same kind of test; the two files disagree.",
+   "source": "data/v4_adversarial_redteam_report.json test3 \"pooled_auc\": 0.7902, \"p_beats_s2\": 0.2478; data/v5_geophysics_catchment_audit.json \"matched_v5\": 0.8231"
+  },
+  {
+   "test": "v5 against v4, all belts",
+   "outcome": "fail",
+   "detail": "Adding the Hindu Kush structures did not improve the model overall: regional AUC fell from 0.841 to 0.818 and matched AUC from 0.843 to 0.825.",
+   "source": "data/v5_geophysics_catchment_audit.json \"v5_delta_vs_v4\": -0.0228 (regional), -0.0179 (matched)"
+  },
+  {
+   "test": "v5 Chitral fix",
+   "outcome": "partial",
+   "detail": "In the Chitral belt (13 deposits) matched AUC rose from 0.654 to 0.778, but regionally only from 0.726 to 0.754, and other belts fell.",
+   "source": "data/v5_geophysics_catchment_audit.json \"matched_v4\": 0.6538, \"matched_v5\": 0.7781, \"regional_delta\": 0.0276"
+  },
+  {
+   "test": "Structures alone (ablation)",
+   "outcome": "fail",
+   "detail": "Tectonic distance features alone lose to Sentinel-2 on matched controls and under spatial blocking.",
+   "source": "data/v4_adversarial_redteam_report.json test2 Ablation_1_Tectonic_4F \"FAIL\""
+  },
+  {
+   "test": "Earlier versions",
+   "outcome": "fail",
+   "detail": "The v1 unsupervised EMIT model was no better than chance (AUC 0.452, permutation p 0.898), and in v3 no multi-sensor model beat Sentinel-2 alone. The supervised positive-unlabelled design of v4 replaced them.",
+   "source": "data/v3_redteam_audit_report.json \"any_multisensor_beats_s2_p05\": false; model v1 \"AUC=0.452\""
+  },
+  {
+   "test": "10 m sharpening self-consistency",
+   "outcome": "pass",
+   "detail": "The 10 m EMIT images degraded back to 60 m match the originals (r 0.994). A consistency check, not ground truth.",
+   "source": "data/v4_10m_fusion_metrics.json \"mean_wald_60m_r\": 0.9935"
+  },
+  {
+   "test": "Field and assay ground truth",
+   "outcome": "not_run",
+   "detail": "No sample has been collected or assayed: the 23-station field plan (11 targets, 12 barren controls) is ready, and every result log column is empty.",
+   "source": "data/field_lab_samples_template_v4.csv (0 filled cells in every result column, count)"
+  }
+ ],
+ "limits": [
+  "The model ranks how much ground resembles known gem-bearing outcrops. It does not detect gemstones, grade or tonnage.",
+  "No field or assay result exists yet; every prospect is an unvisited model prediction.",
+  "Of the 86 reference deposits, 24 are exact mine locations, 44 sub-valley outcrops and 18 valley centroids (count from data/gb_chitral_documented_deposits_v3.json).",
+  "The headline matched score is partly inflated by a vegetation confound; on bare rock alone the gain over Sentinel-2 is uncertain.",
+  "Under 25 km spatial blocking the red-team audit finds no significant gain over Sentinel-2.",
+  "v5 improved Chitral but not the model overall.",
+  "All 15 greenfield prospects are rated Sparse-Data Uncertain; five lie on slopes under 12°, likely valley fill.",
+  "Of the nine digitised structures, two are sutures (MKT and MMT); the rest are faults and intrusive contacts, drawn at about 8 km vertex spacing.",
+  "The model uses 18 features; Sentinel-2 serves as the baseline and the bare-rock and snow mask, not as a model input.",
+  "Protected-area checks use the WDPA layer read on 27 Nov 2026; 2 of the 17 areas are in Afghanistan, and 6 are strict national parks or IUCN Ia–II."
+ ],
+ "figures": [
+  {
+   "file": "07_EMIT_285Band_Mineral_Spectra.jpg",
+   "title": "EMIT mineral spectra",
+   "caption": "Continuum-removed EMIT spectra at the target zones, with the diagnostic absorptions used for mineral matching.",
+   "alt": "EMIT reflectance spectra for target zones"
+  },
+  {
+   "file": "08_RegenX_v2_Validation_Scorecard.jpg",
+   "title": "v2 validation scorecard",
+   "caption": "Leave-one-belt-out scores for the v1 and v2 models and baselines. v1 failed (AUC 0.384); v2 lost to Sentinel-2.",
+   "alt": "v2 validation scorecard"
+  },
+  {
+   "file": "09_RegenX_v2_Target_Audit_Matrix.jpg",
+   "title": "Sub-core bedrock and access audit",
+   "caption": "v2 probability against elevation for the 32 sub-cores, with bedrock and accessibility checks.",
+   "alt": "Scatter of probability against elevation"
+  },
+  {
+   "file": "10_RegenX_v3_285Band_SAM_Unmixing.jpg",
+   "title": "285-band spectral unmixing",
+   "caption": "v3 spectral angle mapping of pegmatite, marble and ultramafic minerals.",
+   "alt": "Spectral unmixing results"
+  },
+  {
+   "file": "11_RegenX_v3_Field_Logistics_Calendar.jpg",
+   "title": "Snow-free field calendar",
+   "caption": "Monthly snow-free probability from Sentinel-2 (2023–2026) and road distance for the 32 sub-cores.",
+   "alt": "Monthly snow-free probability heat map"
+  },
+  {
+   "file": "12_RegenX_v3_RedTeam_Audit_Scorecard.jpg",
+   "title": "v3 red-team audit",
+   "caption": "The v3 audit found no multi-sensor model beat Sentinel-2 alone.",
+   "alt": "v3 red-team audit scorecard"
+  },
+  {
+   "file": "13_RegenX_v4_Tectonic_Structural_Controls.jpg",
+   "title": "Tectonic controls",
+   "caption": "The nine digitised structures and the 86 deposits; deposits sit closer to structures than controls do (median 8.5 km against 14.7 km).",
+   "alt": "Regional tectonic map with deposits"
+  },
+  {
+   "file": "14_RegenX_v4_10m_Hyperspectral_Fusion_Physics.jpg",
+   "title": "10 m EMIT sharpening",
+   "caption": "60 m EMIT abundances sharpened to 10 m with Sentinel-2 at four target zones, with self-consistency checks.",
+   "alt": "Before and after sharpening panels"
+  },
+  {
+   "file": "15_RegenX_v4_Specialist_Models_Uncertainty.jpg",
+   "title": "Specialist models and uncertainty",
+   "caption": "The global positive-unlabelled model with pegmatite, marble and ultramafic specialists and their uncertainty.",
+   "alt": "Model comparison and uncertainty charts"
+  },
+  {
+   "file": "16_RegenX_v4_Adversarial_RedTeam_Scorecard.jpg",
+   "title": "v4 adversarial red team",
+   "caption": "Leakage, confounding, spatial blocking and calibration tests, including the conditional and failed results.",
+   "alt": "v4 red-team scorecard"
+  },
+  {
+   "file": "17_RegenX_v4_Field_Sampling_Active_Learning_Plan.jpg",
+   "title": "Field pilot plan",
+   "caption": "23 stations (11 targets, 12 barren controls) and how field results would retrain the model. Not yet carried out.",
+   "alt": "Field pilot plan and simulation"
+  },
+  {
+   "file": "18_RegenX_v5_Geophysics_Catchment_Chitral_Audit.jpg",
+   "title": "v5 Chitral and catchment audit",
+   "caption": "The v5 Hindu Kush structures lift Chitral but lower the overall score.",
+   "alt": "v5 audit charts"
+  }
+ ]
+}

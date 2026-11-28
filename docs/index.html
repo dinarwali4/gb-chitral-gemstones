@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemstone Prospectivity · Gilgit-Baltistan & Chitral · RegenX.eco</title>
+<meta name="description" content="Satellite and terrain screening for gemstone-bearing ground across six geological belts of Gilgit-Baltistan and Chitral, Pakistan, with the tests each result passed and failed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/regenx_stack_mark.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"></span>RegenX.eco <small>Mining · Gemstones</small></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#overview">Overview</a><a href="#map-sec">Map</a><a href="#method">Method</a><a href="#validation">Tests</a>
+      <a href="#prospects">Prospects</a><a href="#field">Field &amp; legal</a><a href="#figures">Figures</a><a href="#limits">Limits &amp; data</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme">◐</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p id="load-error" class="notice" hidden role="alert"></p>
+
+  <section class="hero" id="overview">
+    <p class="eyebrow">Mining · Gemstones · Site assessment, v5 · November 2026</p>
+    <h1>Gemstone prospectivity across Gilgit‑Baltistan and Chitral</h1>
+    <p class="lede">RegenX.eco screened six geological belts of northern Pakistan for the ground that hosts the region's gemstones:
+      aquamarine and tourmaline pegmatites, ruby-bearing marble, peridot-bearing ultramafic rock and suture-zone emerald. The model joins
+      NASA EMIT hyperspectral data, Sentinel-2, Landsat, ASTER, Sentinel-1 radar and Copernicus GLO-30 terrain with nine digitised tectonic
+      structures, and was tested against <span data-fact="n_deposits">86</span> documented deposits.</p>
+    <p class="byline">Prepared by Mr. Dinar Wali, RegenX.eco · Analysis and annotation: Mr. Dinar Wali, RegenX.eco</p>
+    <ul class="stats" id="stats" aria-label="Headline figures"></ul>
+    <p class="notice"><strong>What this is, and is not.</strong> A satellite and terrain screening that ranks ground by how much it resembles
+      known gem-bearing outcrops. It does not detect gemstones, measure grade or estimate tonnage, and no field or assay result exists
+      yet: <span data-fact="field_status">the field sample log is still empty</span>. Every prospect needs ground checking.</p>
+  </section>
+
+  <section class="block" id="map-sec" aria-labelledby="h-map">
+    <h2 id="h-map">Prospectivity map</h2>
+    <p class="muted">Bare-rock ground coloured by modelled prospectivity, the nine tectonic structures, and the 15 new greenfield prospects.
+      Prospect positions are rounded to about 5.5 km; exact locations are available to partners under agreement.</p>
+    <div class="map-wrap"><div id="map" role="region" aria-label="Interactive prospectivity map" tabindex="0"></div></div>
+    <ul class="layers" aria-label="Map layers">
+      <li><label><input type="checkbox" data-layer="heat" checked> <span class="swatch" style="background:linear-gradient(90deg,#1d3557,#e9c46a,#e76f51)"></span>Prospectivity (bare rock, 0.05° cells)</label></li>
+      <li><label><input type="checkbox" data-layer="faults" checked> <span class="swatch" style="background:#c0392b"></span>Tectonic sutures and contacts (9)</label></li>
+      <li><label><input type="checkbox" data-layer="gf" checked> <span class="swatch" style="background:#7b3f8f;border-radius:50%"></span>Greenfield prospects (15, approximate)</label></li>
+      <li><label><input type="checkbox" data-layer="sc"> <span class="swatch" style="background:#d08a2b;border-radius:50%"></span>Scored sub-cores at known targets (32, approximate)</label></li>
+      <li><label><input type="checkbox" data-layer="belts" checked> <span class="swatch" style="border:2px dashed #18231e"></span>Study belts (6)</label></li>
+    </ul>
+    <div style="max-width:420px;margin-top:10px"><div class="legend-bar" aria-hidden="true"></div>
+      <div class="legend-scale"><span>10%</span><span>30%</span><span>45%</span><span>55%</span><span>65%+ modelled prospectivity</span></div></div>
+  </section>
+
+  <section class="block" id="method" aria-labelledby="h-method">
+    <h2 id="h-method">Method</h2>
+    <div class="cols">
+      <div>
+        <ol class="limits">
+          <li><b>Known deposits as the reference.</b> <span data-fact="n_deposits">86</span> documented gem deposits in six belts, labelled by type:
+            pegmatite, hydrothermal cleft, marble-hosted ruby, ultramafic peridot and suture-zone emerald.</li>
+          <li><b>Satellite and terrain features.</b> EMIT hyperspectral mineral matching (spectral angle and feature fitting), Sentinel-2 and Landsat
+            shortwave infrared ratios, ASTER thermal quartz and carbonate indices, Sentinel-1 radar, and GLO-30 slope, ruggedness and lineaments.</li>
+          <li><b>Tectonic controls.</b> Distance to nine literature-digitised sutures and contacts, including the Main Karakoram and Main Mantle thrusts
+            and, in v5, the Tirich Mir suture, the Garam Chashma leucogranite and the Chitral–Drosh splay.</li>
+          <li><b>Positive-unlabelled learning.</b> Known deposits are positives; everything else is unlabelled, not proven barren. A global model is
+            joined by pegmatite, marble and ultramafic specialists, each with an uncertainty band.</li>
+          <li><b>Strict testing.</b> Leave-one-belt-out cross-validation, a control set matched on elevation and road distance, a bare-rock symmetry
+            test, and an adversarial red-team audit.</li>
+          <li><b>Wall-to-wall search and legal gate.</b> Every bare-rock 0.025° cell in the six belts was scored. New prospects had to lie 5 km or
+            more from known mines, and each was checked against protected areas, glacier, flood and avalanche hazards and snow-free months.</li>
+        </ol>
+      </div>
+      <aside class="panel">
+        <h3 style="margin-top:0">Data</h3>
+        <dl class="kv">
+          <dt>Hyperspectral</dt><dd>NASA JPL EMIT L2A, 285 bands, 60 m (sharpened to 10 m with Sentinel-2 for display)</dd>
+          <dt>Multispectral</dt><dd>Copernicus Sentinel-2 (10–20 m), Landsat 8/9 (30 m), ASTER TIR (90 m)</dd>
+          <dt>Radar</dt><dd>Copernicus Sentinel-1 C-band</dd>
+          <dt>Terrain</dt><dd>Copernicus GLO-30 DEM (30 m)</dd>
+          <dt>Structures</dt><dd>Nine sutures and contacts digitised from published geology (Searle 1991/1999; Kazmi &amp; Jan 1997; DiPietro &amp; Pogue 2004; GSP)</dd>
+          <dt>Legal and hazards</dt><dd>UNEP-WCMC protected areas (WDPA), GLIMS glaciers, MERIT Hydro, MODIS snow</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="validation" aria-labelledby="h-val">
+    <h2 id="h-val">How the results were tested</h2>
+    <p class="muted" style="max-width:85ch">AUC measures how well the model ranks known deposits above control ground: 0.5 is chance, 1.0 is perfect.
+      Results that did not hold are listed with the ones that did.</p>
+    <div class="cols">
+      <div><h3>Model scores (AUC)</h3><div class="bars" id="bars"></div>
+        <p class="small muted">Black line: 0.5, chance. Grey bars: baselines.</p></div>
+      <div><h3>Tests and verdicts</h3><ul class="tests" id="tests"></ul></div>
+    </div>
+  </section>
+
+  <section class="block" id="prospects" aria-labelledby="h-pros">
+    <h2 id="h-pros">Fifteen greenfield prospects</h2>
+    <p class="muted" style="max-width:85ch">Bare-rock cells 5 km or more from any known mine, ranked by modelled prospectivity. Positions are not shown
+      here; on the map they are rounded to about 5.5 km. <span data-fact="flat_note"></span></p>
+    <div class="filters">
+      <label>Belt <select id="gf-filter"></select></label>
+      <label><input type="checkbox" id="gf-bedrock"> Steep bedrock only (slope 12° or more)</label>
+    </div>
+    <div class="table-wrap"><table class="data" id="gf-table">
+      <thead><tr><th>ID</th><th>Belt</th><th>Type</th><th class="num">Prospectivity</th><th class="num">95% interval</th><th class="num">Slope</th>
+        <th>Protected areas</th><th class="num">To nearest PA</th><th class="num">To road</th><th>Snow-free window</th></tr></thead>
+      <tbody></tbody></table></div>
+    <h3>Known deposits used as the reference</h3>
+    <div class="cols" style="grid-template-columns:1fr 1fr">
+      <div class="table-wrap"><table class="data"><thead><tr><th>Deposit type</th><th class="num">Count</th></tr></thead><tbody id="dep-types"></tbody></table></div>
+      <div class="table-wrap"><table class="data"><thead><tr><th>Belt</th><th class="num">Count</th></tr></thead><tbody id="dep-belts"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="block" id="field" aria-labelledby="h-field">
+    <h2 id="h-field">Field readiness and legal gate</h2>
+    <p class="muted" style="max-width:85ch">32 sampling points at eight known target zones, each checked against protected areas, glacier outburst
+      flood (GLOF) exposure, avalanche and rockfall, and snow. <span data-fact="compliance_line"></span></p>
+    <div class="filters"><label>Verdict <select id="sc-filter"><option value="">All</option><option value="go">GO</option>
+      <option value="caution">CAUTION</option><option value="restricted">RESTRICTED</option></select></label></div>
+    <div class="table-wrap"><table class="data" id="sc-table">
+      <thead><tr><th>Sub-core</th><th>Belt</th><th class="num">Prospectivity</th><th>Type</th><th>Verdict</th><th>Protected areas</th>
+        <th>GLOF</th><th>Avalanche / rockfall</th><th>Ground</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="block" id="figures" aria-labelledby="h-figs">
+    <h2 id="h-figs">Figures</h2>
+    <p class="muted">Plates from the project made from open satellite data and the analysis. Select one to enlarge.</p>
+    <div class="figs" id="figs"></div>
+    <dialog class="zoom" id="zoom" aria-label="Enlarged figure"><img alt=""><p><span></span><button type="button">Close</button></p></dialog>
+  </section>
+
+  <section class="block" id="limits" aria-labelledby="h-lim">
+    <h2 id="h-lim">Limits and data</h2>
+    <ul class="limits" id="limits-list"></ul>
+    <h3>What is public, and what is not</h3>
+    <ul class="limits">
+      <li>Public here: rounded prospect positions, aggregated prospectivity, the nine structures, summary tables and open-data figures.</li>
+      <li>Not public: exact coordinates and GPS waypoints of prospects and sampling points, the GeoTIFF rasters, the Google Earth package and the full
+        29-page atlas. Partners can request them from RegenX.eco.</li>
+      <li>Very-high-resolution imagery (Google, Esri) was used only for visual checks and is not reproduced here.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Contains modified Copernicus Sentinel data 2023–2026; NASA JPL EMIT, ASTER and Landsat data courtesy of NASA and USGS; Copernicus GLO-30
+      DEM © DLR/Airbus, provided under COPERNICUS by the European Union and ESA. Base maps © OpenStreetMap contributors and OpenTopoMap.</p>
+    <p><span style="color:var(--brand-ink);font-weight:700">RegenX.eco</span> · Geospatial computational research · Islamabad ·
+      <a href="https://regenx.eco">regenx.eco</a> · Analysis and annotation: Mr. Dinar Wali, RegenX.eco</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
