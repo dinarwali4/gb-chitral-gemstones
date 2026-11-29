@@ -121,14 +121,14 @@
   {
    "test": "v5 against v4, all belts",
    "outcome": "fail",
-   "detail": "Adding the Hindu Kush structures did not improve the model overall: regional AUC fell from 0.841 to 0.818 and matched AUC from 0.843 to 0.825.",
-   "source": "data/v5_geophysics_catchment_audit.json \"v5_delta_vs_v4\": -0.0228 (regional), -0.0179 (matched)"
+   "detail": "Adding the Hindu Kush structures did not improve the model overall: in the v5 audit file regional AUC fell from 0.841 to 0.818 and matched AUC from 0.843 to 0.825. The red-team audit scores the same v4 model 0.843 regional and 0.842 matched; v5 is lower against either baseline.",
+   "source": "data/v5_geophysics_catchment_audit.json \"v5_delta_vs_v4\": -0.0228 (regional), -0.0179 (matched); data/v4_adversarial_redteam_report.json test1 v4-Global-PU \"pooled_auc\": 0.8432, test2 \"pooled_auc\": 0.8417"
   },
   {
    "test": "v5 Chitral fix",
    "outcome": "partial",
-   "detail": "In the Chitral belt (13 deposits) matched AUC rose from 0.654 to 0.778, but regionally only from 0.726 to 0.754, and other belts fell.",
-   "source": "data/v5_geophysics_catchment_audit.json \"matched_v4\": 0.6538, \"matched_v5\": 0.7781, \"regional_delta\": 0.0276"
+   "detail": "In the Chitral belt (13 deposits) matched AUC rose from 0.654 to 0.778, but regionally only from 0.726 to 0.754, and other belts fell. (The regional Chitral baseline is 0.726 in the v5 audit file and 0.724 in the red-team audit.)",
+   "source": "data/v5_geophysics_catchment_audit.json \"matched_v4\": 0.6538, \"matched_v5\": 0.7781, \"regional_delta\": 0.0276; data/v4_adversarial_redteam_report.json test1 v4-Global-PU \"04_Chitral_Garam_Chashma\": 0.7239"
   },
   {
    "test": "Structures alone (ablation)",
@@ -159,6 +159,7 @@
   "The model ranks how much ground resembles known gem-bearing outcrops. It does not detect gemstones, grade or tonnage.",
   "No field or assay result exists yet; every prospect is an unvisited model prediction.",
   "Of the 86 reference deposits, 24 are exact mine locations, 44 sub-valley outcrops and 18 valley centroids (count from data/gb_chitral_documented_deposits_v3.json).",
+  "The regional tests (321 sites) use 85 of the 86 deposits; the matched tests (258 sites) use all 86 (red-team report n_positives).",
   "The headline matched score is partly inflated by a vegetation confound; on bare rock alone the gain over Sentinel-2 is uncertain.",
   "Under 25 km spatial blocking the red-team audit finds no significant gain over Sentinel-2.",
   "v5 improved Chitral but not the model overall.",
@@ -237,7 +238,7 @@
   {
    "file": "18_RegenX_v5_Geophysics_Catchment_Chitral_Audit.jpg",
    "title": "v5 Chitral and catchment audit",
-   "caption": "The v5 Hindu Kush structures lift Chitral but lower the overall score.",
+   "caption": "The v5 Hindu Kush structures lift Chitral but lower the overall score. The plate's 'Zero Elevation/Road/NDVI Leakage' label is wrong: the vegetation-confound test failed (NDVI AUC 0.732).",
    "alt": "v5 audit charts"
   }
  ]
