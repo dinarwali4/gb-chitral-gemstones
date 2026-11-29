@@ -118,10 +118,10 @@
     var names = { pegmatite: "Granitic pegmatite (aquamarine, tourmaline, topaz)", hydrothermal: "Hydrothermal / Alpine cleft (quartz, fluorite, apatite)",
       marble_ruby: "Marble-hosted (ruby, spinel)", ultramafic_peridot: "Ultramafic (peridot)", emerald_suture: "Suture-zone emerald" };
     document.getElementById("dep-types").innerHTML = Object.keys(dep.by_type).map(function (k) {
-      return "<tr><td>" + esc(names[k] || k) + '</td><td class="num">' + dep.by_type[k] + "</td></tr>";
+      return "<tr><td>" + esc(names[k] || k) + '</td><td class="num">' + esc(dep.by_type[k]) + "</td></tr>";
     }).join("");
     document.getElementById("dep-belts").innerHTML = Object.keys(dep.by_belt).map(function (k) {
-      return "<tr><td>" + esc(k) + '</td><td class="num">' + dep.by_belt[k] + "</td></tr>";
+      return "<tr><td>" + esc(k) + '</td><td class="num">' + esc(dep.by_belt[k]) + "</td></tr>";
     }).join("");
   }
 
@@ -148,11 +148,11 @@
     var heat = L.layerGroup(pro.items.map(function (c) {
       return L.rectangle([[c.lat - half, c.lon - half], [c.lat + half, c.lon + half]],
         { stroke: false, fillColor: colour(c.mean_pct), fillOpacity: 0.85 })
-        .bindTooltip("Mean prospectivity " + c.mean_pct + "% (max " + c.max_pct + "%), " + c.cells + " bare-rock cells");
+        .bindTooltip("Mean prospectivity " + esc(c.mean_pct) + "% (max " + esc(c.max_pct) + "%), " + esc(c.cells) + " bare-rock cells");
     })).addTo(m);
     var belts = L.layerGroup(pro.belts.map(function (b) {
       return L.rectangle([[b.bbox[1], b.bbox[0]], [b.bbox[3], b.bbox[2]]], { color: "#18231e", weight: 1.5, dashArray: "5 4", fill: false })
-        .bindTooltip(b.name, { permanent: false });
+        .bindTooltip(esc(b.name), { permanent: false });
     })).addTo(m);
     var faults = L.geoJSON(sut, { filter: function (f) { return f.geometry && f.geometry.type !== "Point"; },
       style: function () { return { color: "#9b1d1d", weight: 3, opacity: .95 }; },
